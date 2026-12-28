@@ -1,0 +1,24 @@
+name: Validate dataset
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Test the validator
+        run: python -m unittest discover tests
+      - name: Validate the dataset
+        run: python validate_dataset.py --strict
+      - name: Validate the dataset with Docker
+        run: |
+          docker build -t gas-cylinder-validator .
+          docker run --rm -v "$PWD/dataset:/data:ro" gas-cylinder-validator /data --strict

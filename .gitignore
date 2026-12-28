@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+report.json
+
+# Spare downloads that are not part of the dataset
+candidates/

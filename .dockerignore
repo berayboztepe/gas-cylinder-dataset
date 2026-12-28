@@ -1,0 +1,4 @@
+# Send only what the image needs.
+*
+!requirements.txt
+!validate_dataset.py
